@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StreamYourPhone</string>
+    <string name="notification_channel_name">Screen Mirroring</string>
+    <string name="notification_channel_desc">Shown while mirroring or casting your phone screen to Android Auto.</string>
+    <string name="notification_title_mirroring">Mirroring screen to car</string>
+    <string name="notification_title_casting">Casting app to car</string>
+    <string name="notification_text_active">Tap Stop to end the Android Auto stream.</string>
+    <string name="action_start">Start</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_mirror_mode">Mirror screen</string>
+    <string name="action_cast_mode">Cast app</string>
+    <string name="action_rotate">Rotate 90°</string>
+    <string name="action_voice">Voice command</string>
+    <string name="action_scale_fit">Fit screen</string>
+    <string name="action_scale_fill">Fill screen</string>
+
+    <string name="status_idle">Ready to connect</string>
+    <string name="status_active_mirror">Mirroring full phone screen</string>
+    <string name="status_active_cast">Casting selected app</string>
+    <string name="status_car_connected">Android Auto display connected</string>
+    <string name="status_car_disconnected">Waiting for Android Auto display</string>
+    <string name="safety_note">Safety notice: For parked viewing or passenger use only. View-only controls are available on the car screen.</string>
+    <string name="safety_guard_title">Parked-only safety guard</string>
+    <string name="safety_guard_off">Disabled — streaming allowed regardless of vehicle speed.</string>
+    <string name="safety_guard_waiting">Enabled — waiting for vehicle speed sensor from Android Auto.</string>
+    <string name="safety_guard_parked">Enabled — vehicle is parked.</string>
+    <string name="safety_guard_moving">Paused — vehicle is moving (%.0f km/h).</string>
+    <string name="cast_fallback_note">Android 14+ supports picking a single app to cast. On older versions, Cast mode streams the full display.</string>
+
+    <string name="shortcut_start_mirror">Mirror</string>
+    <string name="shortcut_start_mirror_long">Start mirroring phone screen</string>
+    <string name="shortcut_start_cast">Cast app</string>
+    <string name="shortcut_start_cast_long">Start casting an app to car</string>
+    <string name="shortcut_stop">Stop stream</string>
+    <string name="shortcut_stop_long">Stop mirroring or casting</string>
+</resources>

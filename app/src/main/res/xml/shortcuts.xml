@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="start_mirror"
+        android:enabled="true"
+        android:icon="@drawable/ic_play"
+        android:shortcutShortLabel="@string/shortcut_start_mirror"
+        android:shortcutLongLabel="@string/shortcut_start_mirror_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="streamyourphone://command/start_mirror"
+            android:targetClass="com.streamyourphone.ui.MainActivity"
+            android:targetPackage="com.streamyourphone" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="start_cast"
+        android:enabled="true"
+        android:icon="@drawable/ic_cast"
+        android:shortcutShortLabel="@string/shortcut_start_cast"
+        android:shortcutLongLabel="@string/shortcut_start_cast_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="streamyourphone://command/start_cast"
+            android:targetClass="com.streamyourphone.ui.MainActivity"
+            android:targetPackage="com.streamyourphone" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="stop_stream"
+        android:enabled="true"
+        android:icon="@drawable/ic_stop"
+        android:shortcutShortLabel="@string/shortcut_stop"
+        android:shortcutLongLabel="@string/shortcut_stop_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="streamyourphone://command/stop"
+            android:targetClass="com.streamyourphone.ui.MainActivity"
+            android:targetPackage="com.streamyourphone" />
+    </shortcut>
+
+    <capability android:name="actions.intent.OPEN_APP_FEATURE">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="streamyourphone://command/open"
+            android:targetClass="com.streamyourphone.ui.MainActivity"
+            android:targetPackage="com.streamyourphone">
+            <url-template android:value="streamyourphone://command/{feature}" />
+            <parameter
+                android:name="feature"
+                android:key="feature" />
+        </intent>
+    </capability>
+</shortcuts>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Car display frame -->
+    <path
+        android:pathData="M42,33 L73,33 Q78,33 78,38 L78,56 Q78,61 73,61 L48,61"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.0" />
+
+    <!-- Dashboard mount bar -->
+    <path
+        android:pathData="M50,65.5 L66,65.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+
+    <!-- Stream play glyph -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M57,41.2 L67.5,47 L57,52.8 Z" />
+
+    <!-- Signal arcs -->
+    <path
+        android:pathData="M44.5,40.5 A11.5,11.5 0 0,1 51.8,51.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:pathData="M44,44.8 A6.8,6.8 0 0,1 48,50.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+
+    <!-- Phone outline -->
+    <path
+        android:pathData="M32.5,45.5 L41.5,45.5 Q44.5,45.5 44.5,48.5 L44.5,69.5 Q44.5,72.5 41.5,72.5 L32.5,72.5 Q29.5,72.5 29.5,69.5 L29.5,48.5 Q29.5,45.5 32.5,45.5 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.8" />
+
+    <!-- Phone stream dot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M37,55.5 m-2.8,0 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0" />
+</vector>

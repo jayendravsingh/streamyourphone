@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Car head-unit display shadow / backing glass -->
+    <path
+        android:fillColor="#D90B1426"
+        android:pathData="M42,33 L73,33 Q78,33 78,38 L78,56 Q78,61 73,61 L42,61 Q37,61 37,56 L37,38 Q37,33 42,33 Z" />
+
+    <!-- Car head-unit outer glowing gradient frame -->
+    <path
+        android:pathData="M42,33 L73,33 Q78,33 78,38 L78,56 Q78,61 73,61 L42,61 Q37,61 37,56 L37,38 Q37,33 42,33 Z"
+        android:strokeWidth="2.8">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="78"
+                android:endY="61"
+                android:startX="37"
+                android:startY="33"
+                android:type="linear">
+                <item
+                    android:color="#38BDF8"
+                    android:offset="0" />
+                <item
+                    android:color="#22D3EE"
+                    android:offset="0.5" />
+                <item
+                    android:color="#818CF8"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Diagonal glass reflection across car display -->
+    <path
+        android:fillAlpha="0.10"
+        android:fillColor="#38BDF8"
+        android:pathData="M42,34.5 L62,34.5 L49,59.5 L38.5,59.5 L38.5,38 Q38.5,34.5 42,34.5 Z" />
+
+    <!-- Minimal car dashboard mount bar -->
+    <path
+        android:pathData="M50,65.5 L66,65.5"
+        android:strokeColor="#38BDF8"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+
+    <!-- Projection stream play triangle inside car display -->
+    <path
+        android:pathData="M57,41.2 L67.5,47 L57,52.8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="67.5"
+                android:endY="52.8"
+                android:startX="57"
+                android:startY="41.2"
+                android:type="linear">
+                <item
+                    android:color="#E0F2FE"
+                    android:offset="0" />
+                <item
+                    android:color="#38BDF8"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Outer broadcast wave from phone into car display -->
+    <path
+        android:pathData="M44.5,40.5 A11.5,11.5 0 0,1 51.8,51.2"
+        android:strokeColor="#22D3EE"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.3" />
+
+    <!-- Inner broadcast wave -->
+    <path
+        android:pathData="M44,44.8 A6.8,6.8 0 0,1 48,50.8"
+        android:strokeColor="#BAE6FD"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+
+    <!-- Cutout halo separating overlapping phone from car display -->
+    <path
+        android:fillColor="#0B1325"
+        android:pathData="M31.5,43.5 L42.5,43.5 Q46.5,43.5 46.5,47.5 L46.5,70.5 Q46.5,74.5 42.5,74.5 L31.5,74.5 Q27.5,74.5 27.5,70.5 L27.5,47.5 Q27.5,43.5 31.5,43.5 Z" />
+
+    <!-- Phone outer border (transparent interior, cyan-to-indigo stroke matching car display) -->
+    <path
+        android:pathData="M32.5,45.5 L41.5,45.5 Q44.5,45.5 44.5,48.5 L44.5,69.5 Q44.5,72.5 41.5,72.5 L32.5,72.5 Q29.5,72.5 29.5,69.5 L29.5,48.5 Q29.5,45.5 32.5,45.5 Z"
+        android:strokeWidth="2.4">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="44.5"
+                android:endY="72.5"
+                android:startX="29.5"
+                android:startY="45.5"
+                android:type="linear">
+                <item
+                    android:color="#38BDF8"
+                    android:offset="0" />
+                <item
+                    android:color="#22D3EE"
+                    android:offset="0.5" />
+                <item
+                    android:color="#818CF8"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Luminous beam dot on phone screen -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M37,56.5 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0" />
+
+    <!-- Phone home indicator pill -->
+    <path
+        android:pathData="M34.5,68.2 L39.5,68.2"
+        android:strokeAlpha="0.65"
+        android:strokeColor="#38BDF8"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+</vector>

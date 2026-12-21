@@ -10,4 +10,6 @@
 .externalNativeBuild/
 .cxx/
 *.keystore
+*.jks
+/keystore.properties
 !debug.keystore

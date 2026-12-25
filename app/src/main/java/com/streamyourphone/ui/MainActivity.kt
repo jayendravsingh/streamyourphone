@@ -13,6 +13,7 @@ import android.widget.Toast
 import kotlin.math.abs
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.car.app.connection.CarConnection
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -23,6 +24,7 @@ import com.streamyourphone.capture.MirrorCaptureService
 import com.streamyourphone.capture.ScaleMode
 import com.streamyourphone.capture.StreamState
 import com.streamyourphone.capture.StreamStateRepository
+import com.streamyourphone.car.CarHostStatus
 import com.streamyourphone.control.VoiceCommand
 import com.streamyourphone.control.VoiceCommandHandler
 import com.streamyourphone.control.VoiceCommandRunner
@@ -80,6 +82,7 @@ class MainActivity : AppCompatActivity() {
         projectionManager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
 
         setupControls()
+        observeCarConnection()
         observeState()
         handleIncomingIntent(intent)
     }
@@ -135,6 +138,16 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun observeCarConnection() {
+        CarConnection(this).type.observe(this) { type ->
+            val status = CarHostStatus.fromConnectionType(type)
+            val shouldStop = StreamStateRepository.setCarHostStatus(status)
+            if (shouldStop) {
+                MirrorCaptureService.stop(this)
+            }
+        }
+    }
+
     private fun observeState() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -153,10 +166,14 @@ class MainActivity : AppCompatActivity() {
             else -> getString(R.string.status_idle)
         }
 
-        binding.carConnectionText.text = if (state.isCarSurfaceConnected) {
-            "${getString(R.string.status_car_connected)} (${state.carSurfaceWidth}×${state.carSurfaceHeight})"
-        } else {
-            getString(R.string.status_car_disconnected)
+        binding.carConnectionText.text = when {
+            state.isCarSurfaceConnected ->
+                "${getString(R.string.status_car_connected)} (${state.carSurfaceWidth}×${state.carSurfaceHeight})"
+            state.carHostStatus == CarHostStatus.PROJECTED ->
+                getString(R.string.status_car_host_open_app)
+            state.carHostStatus == CarHostStatus.NATIVE ->
+                getString(R.string.status_car_native_open_app)
+            else -> getString(R.string.status_car_disconnected)
         }
 
         updatingRadioGroup = true
@@ -238,6 +255,16 @@ class MainActivity : AppCompatActivity() {
         }
         pendingCaptureMode = mode
         StreamStateRepository.setCaptureMode(mode)
+
+        if (!StreamStateRepository.state.value.carHostStatus.isConnected &&
+            !StreamStateRepository.state.value.isCarSurfaceConnected
+        ) {
+            Toast.makeText(
+                this,
+                "Android Auto not connected — open StreamYourPhone on the car display once connected",
+                Toast.LENGTH_LONG
+            ).show()
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val notifGranted = ContextCompat.checkSelfPermission(

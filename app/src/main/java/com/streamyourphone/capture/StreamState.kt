@@ -1,8 +1,11 @@
 package com.streamyourphone.capture
 
+import com.streamyourphone.car.CarHostStatus
+
 data class StreamState(
     val isStreaming: Boolean = false,
     val isCarSurfaceConnected: Boolean = false,
+    val carHostStatus: CarHostStatus = CarHostStatus.DISCONNECTED,
     val captureMode: CaptureMode = CaptureMode.FULL_MIRROR,
     val scaleMode: ScaleMode = ScaleMode.FIT,
     val rotationDegrees: Int = 0,

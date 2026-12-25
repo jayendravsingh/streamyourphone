@@ -12,9 +12,13 @@ import androidx.car.app.Screen
 import androidx.car.app.model.Action
 import androidx.car.app.model.ActionStrip
 import androidx.car.app.model.CarIcon
+import androidx.car.app.model.Header
+import androidx.car.app.model.Pane
+import androidx.car.app.model.PaneTemplate
+import androidx.car.app.model.Row
 import androidx.car.app.model.Template
-import androidx.car.app.navigation.model.NavigationTemplate
-import androidx.car.app.versioning.CarAppApiLevels
+import androidx.car.app.navigation.model.MapController
+import androidx.car.app.navigation.model.MapWithContentTemplate
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -34,11 +38,11 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 /**
- * Primary Android Auto screen backed by [NavigationTemplate] so the app can render
- * mirrored/cast frames onto the host-provided surface via [MirrorSurfaceCallback].
+ * Primary Android Auto screen backed by [MapWithContentTemplate] (`CATEGORY_WEATHER`,
+ * Car API 7+) so Google Maps can stay active in the primary navigation slot while
+ * StreamYourPhone renders mirrored/cast frames onto the surface via [MirrorSurfaceCallback].
  *
- * All interactions are view-only ActionStrip buttons (strictly within the 4-action
- * limit and max 1 text title constraint of NavigationTemplate) plus voice commands.
+ * All interactions are view-only ActionStrip / MapActionStrip buttons plus voice commands.
  */
 class MirrorScreen(carContext: CarContext) : Screen(carContext) {
 
@@ -93,7 +97,40 @@ class MirrorScreen(carContext: CarContext) : Screen(carContext) {
             if (state.captureMode == CaptureMode.APP_CAST) R.drawable.ic_cast else R.drawable.ic_mirror
         )
 
-        // Exactly 4 actions, only 1 with a custom title (Car App Library constraint).
+        val statusText = when {
+            state.isStreaming && state.isPausedBySafety -> "Paused (moving)"
+            state.isStreaming && state.captureMode == CaptureMode.APP_CAST -> "Casting app"
+            state.isStreaming -> "Mirroring screen"
+            else -> "Ready to stream"
+        }
+
+        val modeLabel = if (state.captureMode == CaptureMode.APP_CAST) {
+            "Cast app"
+        } else {
+            "Mirror screen"
+        }
+        val scaleLabel = if (state.scaleMode == ScaleMode.FILL) "Fill" else "Fit"
+
+        val pane = Pane.Builder()
+            .addRow(
+                Row.Builder()
+                    .setTitle(statusText)
+                    .addText("$modeLabel • $scaleLabel • ${state.rotationDegrees}°")
+                    .build()
+            )
+            .build()
+
+        val header = Header.Builder()
+            .setStartHeaderAction(Action.APP_ICON)
+            .setTitle(carContext.getString(R.string.app_name))
+            .build()
+
+        // PaneTemplate inside MapWithContentTemplate must use Header (not deprecated setTitle/setHeaderAction).
+        val contentTemplate = PaneTemplate.Builder(pane)
+            .setHeader(header)
+            .build()
+
+        // Up to 4 actions on MapWithContentTemplate's ActionStrip (max 1 custom title).
         val actionStrip = ActionStrip.Builder()
             .addAction(
                 Action.Builder()
@@ -122,22 +159,24 @@ class MirrorScreen(carContext: CarContext) : Screen(carContext) {
             )
             .build()
 
-        val builder = NavigationTemplate.Builder()
+        val mapActionStrip = ActionStrip.Builder()
+            .addAction(
+                Action.Builder()
+                    .setIcon(icon(R.drawable.ic_scale))
+                    .setOnClickListener { handleToggleScale() }
+                    .build()
+            )
+            .build()
+
+        val mapController = MapController.Builder()
+            .setMapActionStrip(mapActionStrip)
+            .build()
+
+        return MapWithContentTemplate.Builder()
+            .setContentTemplate(contentTemplate)
             .setActionStrip(actionStrip)
-
-        if (carContext.carAppApiLevel >= CarAppApiLevels.LEVEL_2) {
-            val mapActionStrip = ActionStrip.Builder()
-                .addAction(
-                    Action.Builder()
-                        .setIcon(icon(R.drawable.ic_scale))
-                        .setOnClickListener { handleToggleScale() }
-                        .build()
-                )
-                .build()
-            builder.setMapActionStrip(mapActionStrip)
-        }
-
-        return builder.build()
+            .setMapController(mapController)
+            .build()
     }
 
     private fun handleStartStop(isStreaming: Boolean, mode: CaptureMode) {

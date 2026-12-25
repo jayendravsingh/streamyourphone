@@ -23,9 +23,12 @@ import android.util.Log
 import android.view.Display
 import android.view.Surface
 import android.view.WindowManager
+import androidx.car.app.connection.CarConnection
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
+import androidx.lifecycle.Observer
 import com.streamyourphone.R
+import com.streamyourphone.car.CarHostStatus
 import com.streamyourphone.ui.MainActivity
 
 /**
@@ -47,6 +50,15 @@ class MirrorCaptureService : Service() {
     private var captureDpi: Int = 0
     private val mainHandler = Handler(Looper.getMainLooper())
     private var displayListenerRegistered = false
+    private var carConnection: CarConnection? = null
+    private val carConnectionObserver = Observer<Int> { type ->
+        val status = CarHostStatus.fromConnectionType(type)
+        val shouldStop = StreamStateRepository.setCarHostStatus(status)
+        if (shouldStop && mediaProjection != null) {
+            Log.d(TAG, "Android Auto disconnected — stopping active capture")
+            stopCaptureAndSelf("Android Auto disconnected")
+        }
+    }
 
     private val displayListener = object : DisplayManager.DisplayListener {
         override fun onDisplayAdded(displayId: Int) = Unit
@@ -77,6 +89,9 @@ class MirrorCaptureService : Service() {
     override fun onCreate() {
         super.onCreate()
         ensureNotificationChannel()
+        val conn = CarConnection(this)
+        carConnection = conn
+        conn.type.observeForever(carConnectionObserver)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -95,6 +110,8 @@ class MirrorCaptureService : Service() {
     }
 
     override fun onDestroy() {
+        carConnection?.type?.removeObserver(carConnectionObserver)
+        carConnection = null
         teardownProjection()
         super.onDestroy()
     }

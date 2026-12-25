@@ -4,3 +4,6 @@
 - It should have following features:
     - Mirror screen
     - Cast phone screen to car display
+
+## Future / Parked
+- Cast/mirror phone screen to a browser or Smart TV over local Wi-Fi (reuse `MediaProjection` capture with a `MediaCodec` + local HTTP/WebRTC output sink and optional `AudioPlaybackCapture`)

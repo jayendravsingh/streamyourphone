@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Required for Android Auto NavigationTemplate surface access -->
-    <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
+    <!-- Required for Android Auto MapWithContentTemplate surface access (CATEGORY_WEATHER) -->
+    <uses-permission android:name="androidx.car.app.MAP_TEMPLATES" />
     <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
 
     <!-- Screen capture foreground service -->
@@ -68,17 +68,15 @@
 
         <!--
             Android Auto CarAppService.
-            Uses CATEGORY_NAVIGATION for broadest Car API 1+ compatibility.
-            To keep Google Maps active alongside this app on Car API 7+ head units,
-            switch this category to androidx.car.app.category.WEATHER, replace
-            NAVIGATION_TEMPLATES permission with MAP_TEMPLATES, and use MapWithContentTemplate.
+            Uses CATEGORY_WEATHER (Car API 7+) with MAP_TEMPLATES and MapWithContentTemplate
+            so Google Maps can remain active in the primary navigation slot.
         -->
         <service
             android:name=".car.StreamCarAppService"
             android:exported="true">
             <intent-filter>
                 <action android:name="androidx.car.app.CarAppService" />
-                <category android:name="androidx.car.app.category.NAVIGATION" />
+                <category android:name="androidx.car.app.category.WEATHER" />
             </intent-filter>
         </service>
 
@@ -88,7 +86,7 @@
 
         <meta-data
             android:name="androidx.car.app.minCarApiLevel"
-            android:value="1" />
+            android:value="7" />
 
     </application>
 </manifest>

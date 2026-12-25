@@ -3,6 +3,8 @@ package com.streamyourphone.capture
 import android.content.Context
 import android.content.SharedPreferences
 import android.view.Surface
+import com.streamyourphone.car.CarConnectionPolicy
+import com.streamyourphone.car.CarHostStatus
 import com.streamyourphone.safety.DrivingSafetyPolicy
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -114,10 +116,26 @@ object StreamStateRepository {
         }
     }
 
+    fun setCarHostStatus(status: CarHostStatus): Boolean {
+        val current = _state.value
+        val shouldAutoStop = CarConnectionPolicy.shouldAutoStopOnTransition(
+            previous = current.carHostStatus,
+            next = status,
+            isStreaming = current.isStreaming
+        )
+        _state.update { it.copy(carHostStatus = status) }
+        return shouldAutoStop
+    }
+
     fun onCarSurfaceAvailable(surface: Surface, width: Int, height: Int) {
         _state.update {
             it.copy(
                 isCarSurfaceConnected = true,
+                carHostStatus = if (it.carHostStatus == CarHostStatus.DISCONNECTED) {
+                    CarHostStatus.PROJECTED
+                } else {
+                    it.carHostStatus
+                },
                 carSurfaceWidth = width,
                 carSurfaceHeight = height
             )

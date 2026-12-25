@@ -19,7 +19,9 @@
     <string name="status_active_mirror">Mirroring full phone screen</string>
     <string name="status_active_cast">Casting selected app</string>
     <string name="status_car_connected">Android Auto display connected</string>
-    <string name="status_car_disconnected">Waiting for Android Auto display</string>
+    <string name="status_car_host_open_app">Connected to Android Auto — open StreamYourPhone on car display</string>
+    <string name="status_car_native_open_app">Connected to Android Automotive — open StreamYourPhone on car display</string>
+    <string name="status_car_disconnected">Android Auto not connected</string>
     <string name="safety_note">Safety notice: For parked viewing or passenger use only. View-only controls are available on the car screen.</string>
     <string name="safety_guard_title">Parked-only safety guard</string>
     <string name="safety_guard_off">Disabled — streaming allowed regardless of vehicle speed.</string>
